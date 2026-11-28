@@ -1,4 +1,16 @@
 services:
+  # Your existing php-base service definition (make sure it has a build section)
+  # Base PHP images (must be built FIRST)
+  # ---------------------------------------------------------------
+  # php-base-84:
+  #   build:
+  #     context: ./php-base84
+  #   image: php-base:8.4
+
+  # php-base-74:
+  #   build:
+  #     context: ./php-base74
+  #   image: php-base:7.4
   nginx:
     build:
       context: ./nginx
@@ -47,6 +59,8 @@ services:
   php-fpm84:
     build:
       context: ./php-fpm84
+      # additional_contexts:
+      #   php-base:8.4: "service:php-base-84"
     image: dev-env-php-fpm84
     container_name: dev-php-fpm84
     restart: unless-stopped
@@ -65,6 +79,8 @@ services:
   php-fpm74:
     build:
       context: ./php-fpm74
+      # additional_contexts:
+      #   php-base:7.4: "service:php-base-74"
     image: dev-env-php-fpm74
     container_name: dev-php-fpm74
     restart: unless-stopped
@@ -253,6 +269,8 @@ services:
   workspace84:
     build:
       context: ./workspace84
+      # additional_contexts:
+      #   php-base:8.4: "service:php-base-84"
     image: dev-env-workspace84
     container_name: dev-workspace84
     restart: unless-stopped
@@ -272,6 +290,8 @@ services:
   workspace74:
     build:
       context: ./workspace74
+      # additional_contexts:
+      #   php-base:7.4: "service:php-base-74"
     image: dev-env-workspace74
     container_name: dev-workspace74
     restart: unless-stopped
@@ -378,6 +398,8 @@ services:
   php-worker84:
     build:
       context: ./php-worker84
+      # additional_contexts:
+      #   php-base:8.4: "service:php-base-84"
     image: dev-env-php-worker84
     container_name: dev-php-worker84
     restart: unless-stopped
@@ -401,6 +423,8 @@ services:
   php-worker74:
     build:
       context: ./php-worker74
+      # additional_contexts:
+      #   php-base:7.4: "service:php-base-74"
     image: dev-env-php-worker74
     container_name: dev-php-worker74
     restart: unless-stopped

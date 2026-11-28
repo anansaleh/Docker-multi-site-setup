@@ -1,13 +1,24 @@
+# ============================================================
+# docker-env — git ignore rules
+# ============================================================
+
+# Environment secrets — never commit real credentials
 docker-env/.env
 
-docker-env/data_files/mysql80/*
-!docker-env/data_files/mysql80/.gitkeep
+# Local override file
+docker-compose.override.yml
+
+# OS-specific
+.DS_Store
+*.swp
+*~
+
+# ============================================================
+# Data directories — DB data should not be in git
+# And Log files — generated at runtime
 
 docker-env/logs/apache2/*
 !docker-env/logs/apache2/.gitkeep
-
-docker-env/logs/mysql/*
-!docker-env/logs/mysql/.gitkeep
 
 docker-env/logs/nginx/*
 !docker-env/logs/nginx/.gitkeep
@@ -18,6 +29,11 @@ docker-env/logs/php-fpm74/*
 docker-env/logs/php-fpm84/*
 !docker-env/logs/php-fpm84/.gitkeep
 
+docker-env/data_files/mysql80/*
+!docker-env/data_files/mysql80/.gitkeep
+
+docker-env/logs/mysql/*
+!docker-env/logs/mysql/.gitkeep
 
 docker-env/data_files/mariadb11/*
 !docker-env/data_files/mariadb11/.gitkeep
@@ -55,6 +71,8 @@ docker-env/logs/redis/*
 docker-env/data_files/pgadmin/*
 !docker-env/data_files/pgadmin/.gitkeep
 
+# ============================================================
+# Backup directories — should not be in git
 backup_data/mysql/*
 !backup_data/mysql/.gitkeep
 
