@@ -445,6 +445,34 @@ services:
     networks:
       - dev-net
       
+  mailpit:
+    build:
+      context: ./mailpit
+      args:
+        MAILPIT_TAG: ${MAILPIT_VERSION:-latest}
+    image: dev-env-mailpit
+    container_name: dev-mailpit
+    restart: unless-stopped
+    profiles:
+      - mailpit
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+    volumes:
+      - ${PROJECTS_ROOT}/docker-env/data_files/mailpit:/data
+      - ${PROJECTS_ROOT}/docker-env/logs/mailpit:/var/log/mailpit
+    environment:
+      - TZ=${TZ}
+      - MP_DATABASE=/data/mailpit.db
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8025/api/v1/info"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - dev-net
+            
 networks:
   dev-net:
     driver: bridge

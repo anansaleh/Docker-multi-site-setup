@@ -1,0 +1,6 @@
+data_files/mailpit/*
+!data_files/mailpit/.gitkeep
+
+logs/mailpit/*
+!logs/mailpit/.gitkeep
+
