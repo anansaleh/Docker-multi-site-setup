@@ -501,8 +501,46 @@ services:
       retries: 5
       start_period: 20s
     networks:
-      - dev-net   
-      
+      - dev-net
+
+  forgejo:
+    build:
+      context: ./forgejo
+      args:
+        FORGEJO_VERSION: ${FORGEJO_VERSION}
+    image: dev-env-forgejo
+    container_name: dev-forgejo
+    restart: unless-stopped
+    profiles:
+      - forgejo
+    ports:
+      - "${FORGEJO_WEB_PORT}:3000"
+      - "${FORGEJO_SSH_PORT}:22"
+    volumes:
+      - ${PROJECTS_ROOT}/docker-env/data_files/forgejo:/data
+      - ${PROJECTS_ROOT}/docker-env/logs/forgejo:/var/log/forgejo
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - TZ=${TZ}
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__database__DB_TYPE=sqlite3
+      - FORGEJO__database__PATH=/data/gitea/forgejo.db
+      - FORGEJO__server__DOMAIN=localhost
+      - FORGEJO__server__HTTP_PORT=3000
+      - FORGEJO__server__SSH_DOMAIN=localhost
+      - FORGEJO__server__SSH_PORT=${FORGEJO_SSH_PORT}
+      - FORGEJO__server__ROOT_URL=http://localhost:${FORGEJO_WEB_PORT}/
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/v1/version"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - dev-net 
+
 networks:
   dev-net:
     driver: bridge

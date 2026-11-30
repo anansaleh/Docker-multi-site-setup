@@ -10,3 +10,9 @@ data_files/minio/*
 logs/minio/*
 !logs/minio/.gitkeep
 
+data_files/forgejo/*
+!data_files/forgejo/.gitkeep
+
+logs/forgejo/*
+!logs/forgejo/.gitkeep
+
