@@ -532,6 +532,16 @@ services:
       - FORGEJO__server__SSH_DOMAIN=localhost
       - FORGEJO__server__SSH_PORT=${FORGEJO_SSH_PORT}
       - FORGEJO__server__ROOT_URL=http://localhost:${FORGEJO_WEB_PORT}/
+
+      # # --- Performance tuning (Phase 2) ---
+      # - FORGEJO__cache__ADAPTER=twoqueue
+      # - FORGEJO__cache__HOST={"size":100,"recent_ratio":0.25,"ghost_ratio":0.5}
+      # - FORGEJO__session__SESSION_LIFE_TIME=1209600
+      # - FORGEJO__security__LOGIN_REMEMBER_DAYS=365
+      # # --- Disable unused features (Phase 2) ---
+      # - FORGEJO__actions__ENABLED=false
+      # - FORGEJO__server__LFS_START_SERVER=false
+      
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/api/v1/version"]
       interval: 15s

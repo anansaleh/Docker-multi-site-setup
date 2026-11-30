@@ -88,3 +88,23 @@ backup_data/mongodb/*
 backup_data/couchdb/*
 !backup_data/couchdb/.gitkeep
 
+docker-env/data_files/mailpit/*
+!docker-env/data_files/mailpit/.gitkeep
+
+docker-env/logs/mailpit/*
+!docker-env/logs/mailpit/.gitkeep
+
+docker-env/data_files/minio/*
+!docker-env/data_files/minio/.gitkeep
+
+docker-env/logs/minio/*
+!docker-env/logs/minio/.gitkeep
+
+docker-env/data_files/forgejo/*
+!docker-env/data_files/forgejo/.gitkeep
+
+docker-env/logs/forgejo/*
+!docker-env/logs/forgejo/.gitkeep
+
+backup_data/forgejo/*
+!backup_data/forgejo/.gitkeep

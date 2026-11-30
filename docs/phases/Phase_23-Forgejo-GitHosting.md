@@ -938,6 +938,22 @@ rm -rf ~/Projects01/docker-env/logs/forgejo
 - 3 new optional services (Phases 21–23)
 
 ---
+## Summary of Phase 23:
+
+- ✅ 29/29 checks passed (with two documented deviations)
+- ⚠️ Deviation 1: Codeberg registry unavailable for latest → switched to code.forgejo.org mirror
+- ⚠️ Deviation 2: admin username rejected → used anansaleh
+- ✅ Forgejo v17.0.1 (Gitea 1.22.0) running, healthy
+- ✅ SQLite database (no extra container)
+- ✅ Full Git hosting verified: clone, commit, push via SSH
+- ✅ Restart persistence verified
+- ✅ Issue tracking works (task management)
+- ✅ Profile-gated, zero PHP config changes
+- ✅ ~500 MB – 1 GB RAM
+
+**All three new services (Mailpit, MinIO, Forgejo) are now complete.** The environment has 21 optional services total.
+
+---
 
 ## Next Phase
 
