@@ -458,5 +458,16 @@ Don't add services "just because." Add them when a real project needs them. Ever
 **The best environment is the one that solves your problems without creating new ones.**
 
 ---
+## Summary:
+
+- Part 1 — 5 improvements to existing setup (Makefile, override file, log rotation, Xdebug verification, healthchecks)
+- Part 2 — 5 services you can add (Mailpit, Horizon, Reverb, MinIO, Meilisearch) with full compose examples
+- Part 3 — What NOT to add (AI/LLM, Kafka, Elasticsearch, Kubernetes)
+- Priority matrix — cost/value analysis
+- Suggested order — week-by-week plan
+- Generic workflow — how to add any service
+
+You now have a complete roadmap for evolving this environment over time.
+---
 
 **End of future-improvements.md**

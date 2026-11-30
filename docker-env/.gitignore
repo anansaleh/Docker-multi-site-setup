@@ -4,3 +4,9 @@ data_files/mailpit/*
 logs/mailpit/*
 !logs/mailpit/.gitkeep
 
+data_files/minio/*
+!data_files/minio/.gitkeep
+
+logs/minio/*
+!logs/minio/.gitkeep
+
