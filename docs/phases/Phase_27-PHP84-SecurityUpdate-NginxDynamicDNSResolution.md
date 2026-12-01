@@ -453,6 +453,19 @@ curl -sS http://site2.test/info.php    # → 7.4.33 (no 502!)
 **No data loss** — `data_files/` and all mounted volumes untouched.
 
 ---
+## Summary of the update:
+
+- ✅ PHP 8.4.26 → 8.4.27 across all 3 containers (php-fpm84, workspace84, php-worker84)
+- ✅ Base image rebuilt (php-base:8.4), child containers rebuilt
+- ✅ Verified php -v shows 8.4.27 in all 3 containers
+- ⚠️ Nginx 502 discovered when restarting php-fpm84 (Docker DNS caching)
+- ✅ Permanent fix applied — resolver 127.0.0.11 + variable fastcgi_pass
+- ✅ Tested: restarting php-fpm84 no longer causes 502
+- ⚠️ PHP 7.4 remains at 7.4.33 — EOL, unpatched, documented as risk
+
+**Your PHP 8.4 environment is now patched against PHP2Shell**. PHP 7.4 is still vulnerable (documented caveat — needs migration to 8.4 for security).
+
+---
 
 ## Rollback Procedure
 
