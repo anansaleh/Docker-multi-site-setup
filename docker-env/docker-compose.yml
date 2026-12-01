@@ -551,6 +551,41 @@ services:
     networks:
       - dev-net 
 
+  windshift:
+    build:
+      context: ./windshift
+      args:
+        WINDSHIFT_VERSION: ${WINDSHIFT_VERSION}
+    image: dev-env-windshift
+    container_name: dev-windshift
+    restart: unless-stopped
+    profiles:
+      - windshift
+    ports:
+      - "${WINDSHIFT_BIND_ADDRESS}:${WINDSHIFT_WEB_PORT}:8080"
+    tmpfs:
+      - /tmp:exec,size=64M
+    mem_limit: ${WINDSHIFT_CONTAINER_MEMORY_LIMIT}
+    volumes:
+      - ${PROJECTS_ROOT}/docker-env/data_files/windshift:/data
+    environment:
+      - TZ=${TZ}
+      - BASE_URL=http://localhost:${WINDSHIFT_WEB_PORT}
+      - SSO_SECRET=${WINDSHIFT_SSO_SECRET}
+      - WEBAUTHN_RP_ID=localhost
+      - DB_PATH=/data/windshift.db
+      - ATTACHMENT_PATH=/data/attachments
+      - WINDSHIFT_MEMORY_LIMIT_MB=${WINDSHIFT_MEMORY_LIMIT_MB}
+      - SESSION_IP_BINDING=log
+    healthcheck:
+      test: ["CMD", "/windshift", "healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - dev-net
+      
 networks:
   dev-net:
     driver: bridge

@@ -108,3 +108,7 @@ docker-env/logs/forgejo/*
 
 backup_data/forgejo/*
 !backup_data/forgejo/.gitkeep
+
+docker-env/data_files/windshift/*
+!docker-env/data_files/windshift/.gitkeep
+
