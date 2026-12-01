@@ -484,8 +484,8 @@ services:
     profiles:
       - minio
     ports:
-      - "${MINIO_API_PORT}:9000"
-      - "${MINIO_CONSOLE_PORT}:9001"
+      - "${MINIO_BIND_ADDRESS}:${MINIO_API_PORT}:9000"
+      - "${MINIO_BIND_ADDRESS}:${MINIO_CONSOLE_PORT}:9001"
     volumes:
       - ${PROJECTS_ROOT}/docker-env/data_files/minio:/data
       - ${PROJECTS_ROOT}/docker-env/logs/minio:/var/log/minio
@@ -514,8 +514,8 @@ services:
     profiles:
       - forgejo
     ports:
-      - "${FORGEJO_WEB_PORT}:3000"
-      - "${FORGEJO_SSH_PORT}:22"
+      - "${FORGEJO_BIND_ADDRESS}:${FORGEJO_WEB_PORT}:3000"
+      - "${FORGEJO_BIND_ADDRESS}:${FORGEJO_SSH_PORT}:22"
     volumes:
       - ${PROJECTS_ROOT}/docker-env/data_files/forgejo:/data
       - ${PROJECTS_ROOT}/docker-env/logs/forgejo:/var/log/forgejo
